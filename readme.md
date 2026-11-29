@@ -1245,6 +1245,267 @@ Projeto independente desenvolvido com tecnologias Web e ferramentas de automaç�
 
 **RydenScript v12.0.0 — mais controle sobre a página, diretamente pelo código.**
 
+# RydenScript v13.0.0 
+# RydenScript v13.0.0 — Novas estruturas e comandos
+
+Este documento registra as estruturas e os comandos adicionados ou ampliados na versão v13.0.0 do RydenScript.
+
+## 1. Variáveis — `<v>`
+
+A tag `<v>` cria ou atualiza uma variável.
+
+**Sintaxe:**
+
+```ryd
+<v> nome | valor
+```
+
+O valor pode ser texto, número ou uma expressão matemática que use variáveis já existentes.
+
+**Exemplo:**
+
+```ryd
+<v> nome | Daniel
+<v> numero | 10
+<v> resultado | numero + 5
+<exibir> nome
+<exibir> resultado
+```
+
+## 2. Condições — `<se>` e `<senao>`
+
+A tag `<se>` executa uma ação quando a condição é verdadeira.
+
+**Sintaxe:**
+
+```ryd
+<se> condição | ação
+```
+
+A tag `<senao>` permite definir uma alternativa quando a condição anterior não foi atendida.
+
+Ela pode ser usada de duas formas:
+
+- Com condição alternativa: `condição | ação` — funciona como uma condição alternativa.
+- Sem condição: apenas a ação — funciona como alternativa padrão.
+
+**Exemplo:**
+
+```ryd
+<v> nota | 8
+
+<se> nota >= 7 | <exibir> Aprovado
+<senao> nota < 7 | <exibir> Recuperação
+```
+
+**Operadores de comparação:**
+
+| Operador | Significado |
+|---|---|
+| `=` | Igual |
+| `!=` | Diferente |
+| `>` | Maior que |
+| `<` | Menor que |
+| `>=` | Maior ou igual |
+| `<=` | Menor ou igual |
+
+As comparações de igualdade e diferença não diferenciam maiúsculas de minúsculas.
+
+## 3. Estruturas de dados — `<dados>`
+
+A tag `<dados>` cria um banco de dados nomeado, organizado por pares de chave e valor. Cada item fica em uma linha e usa `|` como separador.
+
+**Sintaxe:**
+
+```ryd
+<dados> usuario
+  nome | Daniel
+  idade | 13
+  linguagem | RydenScript
+</dados>
+```
+
+Para consultar um valor, use `<exibir>` com o nome do banco e a chave:
+
+```ryd
+<exibir> usuario | nome
+<exibir> usuario | linguagem
+```
+
+Se o banco ou a chave não existir, o interpretador exibe uma mensagem de erro indicando o item não encontrado.
+
+## 4. Listas — `<lista>`
+
+A tag `<lista>` cria uma lista com valores separados por vírgulas.
+
+**Sintaxe:**
+
+```ryd
+<lista> nomeDaLista | item1, item2, item3
+```
+
+Para consultar um item, use o nome da lista seguido do índice entre colchetes. Os índices começam em zero.
+
+**Exemplo:**
+
+```ryd
+<lista> frutas | Maçã, Uva, Banana
+
+<exibir> frutas[0]
+<exibir> frutas[1]
+<exibir> frutas[2]
+```
+
+Resultado esperado:
+
+```text
+Maçã
+Uva
+Banana
+```
+
+Se a lista não existir ou o índice estiver fora do intervalo, o interpretador exibe uma mensagem de erro.
+
+## 5. Repetição condicional — `<enquanto>`
+
+A tag `<enquanto>` repete as linhas indentadas abaixo dela enquanto a condição for verdadeira.
+
+**Sintaxe:**
+
+```ryd
+<enquanto> condição
+  comandos
+```
+
+Não é necessário escrever uma tag de fechamento. O bloco termina quando aparece uma linha sem indentação maior que a da tag `<enquanto>`.
+
+**Exemplo:**
+
+```ryd
+<v> contador | 0
+
+<enquanto> contador < 3
+  <exibir> contador
+  <v> contador | contador + 1
+```
+
+O exemplo exibe `0`, `1` e `2`.
+
+## 6. Repetição com contador — `<para>`
+
+A tag `<para>` repete o bloco para uma variável contadora, do valor inicial até o valor final, incluindo os dois limites.
+
+**Sintaxe:**
+
+```ryd
+<para> variavel | inicio, fim
+  comandos
+```
+
+O contador avança de um em um. Se o valor inicial for maior que o final, ele conta de forma decrescente.
+
+**Exemplo:**
+
+```ryd
+<para> i | 1, 5
+  <exibir> i
+```
+
+O exemplo exibe os números de `1` até `5`.
+
+## 7. Pausa — `<pausa>`
+
+A tag `<pausa>` define um atraso em milissegundos antes da próxima saída gerada.
+
+**Sintaxe:**
+
+```ryd
+<pausa> milissegundos
+```
+
+**Exemplo:**
+
+```ryd
+<exibir> Olá
+<pausa> 2000
+<exibir> Mundo
+```
+
+No exemplo, `Mundo` aparece depois de aproximadamente dois segundos.
+
+O valor precisa ser um número positivo. Cada pausa é limitada a 60.000 milissegundos (60 segundos).
+
+## 8. Limpar saída — `<limpar>`
+
+A tag `<limpar>` limpa o conteúdo que já foi gerado na saída da página.
+
+**Exemplo:**
+
+```ryd
+<exibir> Texto antigo
+<limpar>
+<exibir> Texto novo
+```
+
+A saída anterior é removida e o conteúdo posterior continua sendo processado.
+
+## 9. Exibição — `<exibir>`
+
+Além de exibir textos, valores de variáveis e expressões, `<exibir>` também permite consultar bancos de dados e listas.
+
+**Exibir uma variável ou expressão:**
+
+```ryd
+<v> nome | RydenScript
+<exibir> nome
+```
+
+**Consultar um banco de dados:**
+
+```ryd
+<exibir> usuario | nome
+```
+
+**Consultar um item de lista:**
+
+```ryd
+<exibir> frutas[0]
+```
+
+## 10. Indentação dos blocos
+
+As estruturas `<enquanto>` e `<para>` usam indentação para reconhecer o corpo do bloco.
+
+- As linhas internas devem ter mais espaços ou tabulações à esquerda do que a linha de abertura.
+- O bloco termina quando uma linha seguinte volta ao mesmo nível de indentação ou a um nível menor.
+- Não são necessárias tags de fechamento para `<enquanto>` e `<para>`.
+- É possível organizar estruturas dentro de outras estruturas, respeitando a indentação.
+
+**Exemplo:**
+
+```ryd
+<para> i | 1, 3
+  <se> i = 2 | <exibir> Número dois
+  <senao> <exibir> Outro número
+```
+
+## 11. Limites de execução
+
+Para reduzir o risco de travamento durante a expansão dos blocos:
+
+- `<enquanto>` e `<para>` têm limite de 500 repetições por bloco.
+- A expansão de blocos aninhados tem limite de profundidade 20.
+- `<pausa>` aceita no máximo 60.000 milissegundos por comando.
+
+Esses limites são proteções do interpretador.
+
+---
+
+**RydenScript v13.0.0**
+
+Documentação das estruturas de variáveis, condições, dados, listas, repetição, pausa e limpeza de saída.
+
+
 ---
 ## 📈 Histórico de Versões
 
@@ -1267,6 +1528,7 @@ Projeto independente desenvolvido com tecnologias Web e ferramentas de automaç�
 | **v12.0.0** | Configuração de idioma, título, favicon, fundo e ajuste automático de tela.|
 | **v0.1.0** | Não é uma versão do RydenScript, e sim um curso para iniciantes em RydenScript desenvolvido em RydenScript. |
 | **v12.1.0** | Adiciona a importação de arquivos .ryd, permitindo carregar e compilar projetos criados em outros editores, além de salvar o código-fonte na extensão oficial do RydenScript.|
+| **v13.0.0** | Essa atualização adicionou bastantes funcionalidades de logica de programação como dados,listas,repetição,pausa, e limpeza de saída.|
 
 
 # 🛡️ RydenScript — Mitos e Equívocos
