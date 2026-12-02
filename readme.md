@@ -1529,9 +1529,7 @@ Documentação das estruturas de variáveis, condições, dados, listas, repeti�
 | **v0.1.0** | Não é uma versão do RydenScript, e sim um curso para iniciantes em RydenScript desenvolvido em RydenScript. |
 | **v12.1.0** | Adiciona a importação de arquivos .ryd, permitindo carregar e compilar projetos criados em outros editores, além de salvar o código-fonte na extensão oficial do RydenScript.|
 | **v13.0.0** | Essa atualização adicionou bastantes funcionalidades de logica de programação como dados,listas,repetição,pausa, e limpeza de saída.|
-| **v13.1.0** | Esta atualização Houve por conta de correção de bugs
-No RydenScript v13.0.0 não Havia (input) na <v>
-Readicionando novamente na v13.1.0 |
+| **v13.1.0** | Adicionando (input) a `<v>` novamente |
 | **v13.2.0** | Esta atualização Adicionou (Syntax Highlighting).|
 | **v13.3.0** | Esta atualização Adicionou (IntelliSense).|
 
