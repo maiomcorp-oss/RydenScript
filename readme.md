@@ -1532,6 +1532,7 @@ Documentação das estruturas de variáveis, condições, dados, listas, repeti�
 | **v13.1.0** | Adicionando (input) a `<v>` novamente |
 | **v13.2.0** | Esta atualização Adicionou (Syntax Highlighting).|
 | **v13.3.0** | Esta atualização Adicionou (IntelliSense).|
+| **v14.0.0** | Esta atualização Adicionou (Debugger).|
 
 
 # 🛡️ RydenScript — Mitos e Equívocos
