@@ -1505,6 +1505,595 @@ Esses limites são proteções do interpretador.
 
 Documentação das estruturas de variáveis, condições, dados, listas, repetição, pausa e limpeza de saída.
 
+# RydenScript v15.0.0
+
+## 🚀 Novidades da atualização
+
+A versão **15.0.0** trouxe uma grande evolução ao sistema de execução do RydenScript, introduzindo um sistema de funções que permite executar códigos da linguagem por meio de eventos `Onclick`.
+
+### 1. Sistema de funções `<function>`
+
+Foi adicionada a tag `<function>`, que permite criar funções personalizadas com comandos RydenScript dentro de seu bloco.
+
+**Exemplo:**
+
+```ryd
+<function> saudacao |
+<exibir> Olá!
+<exibir> Bem-vindo ao RydenScript!
+|
+```
+
+As funções podem ser chamadas por elementos da interface.
+
+### 2. Integração com Onclick
+
+Agora é possível associar funções a elementos como:
+
+- `<b>` — Botões.
+- `<p>` — Parágrafos.
+- `<t>` — Títulos.
+
+**Exemplo:**
+
+```ryd
+<b> Meu Botão <b> Onclick: saudacao
+```
+
+Quando o usuário clicar no botão, a função `saudacao` será executada.
+
+### 3. Interpretador compartilhado
+
+As funções passaram a utilizar o mesmo interpretador principal do RydenScript.
+
+Isso permite executar comandos e bibliotecas da linguagem dentro de uma função, sem depender de um interpretador separado e limitado.
+
+### 4. Execução na página atual
+
+As funções agora são executadas dentro do contexto da página que já está aberta.
+
+- Não é necessário recompilar toda a página a cada clique.
+- As funções podem utilizar variáveis já existentes.
+- As alterações são inseridas na página atual.
+- As saídas são adicionadas dentro da página existente, sem criar outra estrutura `<page1>`.
+
+### 5. Compartilhamento de variáveis
+
+As funções podem utilizar variáveis declaradas anteriormente no programa.
+
+**Exemplo:**
+
+```ryd
+<v> n1 | 1
+<v> n2 | 1
+
+<exibir> n1
+<exibir> n2
+
+<b> botão somar <b> Onclick: somar
+
+<function> somar |
+<exibir> n1 + n2
+|
+```
+
+Ao clicar no botão, a função utiliza os valores de `n1` e `n2` e exibe o resultado `2`.
+
+---
+
+## 📌 Resumo da atualização
+
+| Recurso | Novidade |
+|---|---|
+| `<function>` | Criação de funções |
+| `Onclick` | Chamada de funções por elementos |
+| Interpretador | Execução compartilhada |
+| Página atual | Execução sem recompilação completa |
+| Variáveis | Compartilhamento de estado |
+| Saídas | Inserção dentro da página existente |
+
+## 🎯 Objetivo da v15.0.0
+
+Tornar o RydenScript mais dinâmico e permitir que os desenvolvedores criem interfaces interativas, reutilizem códigos e executem funções sem precisar reconstruir toda a página.
+
+**RydenScript v15.0.0 — Mais dinamismo, reutilização e interatividade.**
+
+Desenvolvido por Daniel Saldanha — MaiomCorp.
+
+# RydenScript v15.1.0
+
+## Bibliotecas Dinâmicas e Manipulação de Componentes
+
+A versão **15.1.0** do RydenScript amplia as possibilidades de interação com páginas já compiladas, adicionando bibliotecas dinâmicas que permitem modificar componentes durante a execução de funções.
+
+O objetivo desta atualização é permitir que o desenvolvedor altere a interface sem precisar recompilar a página inteira.
+
+## Novidades
+
+### 1. Biblioteca `excluircomponente`
+
+Adiciona a possibilidade de excluir um componente da página usando seu ID.
+
+**Sintaxe:**
+
+```ryd
+<f> excluircomponente "id_do_componente"
+```
+
+**Exemplo:**
+
+```ryd
+<page1>
+
+<p> Este texto será removido <p> Id: texto1
+
+<function> remover |
+    <f> excluircomponente "texto1"
+|
+
+<b> Remover texto <b> Onclick: remover
+```
+
+Ao clicar no botão, o componente com o ID `texto1` é removido da página.
+
+### 2. Biblioteca `alterarcomponente`
+
+Permite substituir um componente existente por outro, utilizando a própria sintaxe do RydenScript.
+
+**Sintaxe:**
+
+```ryd
+<f> alterarcomponente "id_do_componente" : declaração
+```
+
+Depois dos dois-pontos (`:`), o desenvolvedor escreve uma declaração normal do RydenScript.
+
+**Exemplo:**
+
+```ryd
+<page1>
+
+<p> Texto Original <p> Id: texto1
+
+<function> alterar |
+    <f> alterarcomponente "texto1" : <p> Texto Modificado! <p> fonte: Arial
+|
+
+<b> Alterar texto <b> y: 100px | Onclick: alterar
+```
+
+Ao clicar no botão:
+
+- O componente original é localizado pelo ID.
+- A declaração RydenScript é interpretada.
+- O novo HTML é gerado.
+- O componente antigo é substituído pelo novo.
+- O novo componente permanece na mesma posição do anterior e recebe o mesmo ID.
+
+### 3. Manipulação dinâmica da interface
+
+Com as novas bibliotecas, as funções podem modificar componentes que já existem na página.
+
+Isso permite criar interfaces mais interativas e dinâmicas, sem precisar reconstruir toda a página.
+
+## Compatibilidade com `<function>`
+
+As bibliotecas dinâmicas foram integradas ao sistema de execução de funções do RydenScript.
+
+Exemplo:
+
+```ryd
+<function> atualizar |
+    <f> alterarcomponente "titulo" : <t> Novo Título <t>
+|
+
+<b> Atualizar <b> Onclick: atualizar
+```
+
+A função executa a alteração quando é chamada pelo evento `Onclick`.
+
+### 2. Biblioteca `Alert`
+
+Permite exibir uma caixa de alerta durante a execução de uma função.
+
+**Sintaxe:**
+
+```ryd
+<f> Alert "Mensagem"
+```
+
+**Exemplo:**
+
+```ryd
+<function> avisar |
+    <f> Alert "Olá! Esta é uma mensagem."
+|
+
+<b> Mostrar alerta <b> Onclick: avisar
+```
+
+Ao clicar no botão, a mensagem será exibida em uma caixa de alerta.
+
+## Extensão de IDs nos componentes
+
+Foi adicionada a extensão de IDs aos seguintes componentes:
+
+- `<f>`
+- `<p>`
+- `<t>`
+- `<b>`
+
+Agora é possível identificar componentes individualmente usando `Id:`.
+
+**Exemplo:**
+
+```ryd
+<p> Meu texto <p> Id: texto1
+<t> Meu título <t> Id: titulo1
+<b> Meu botão <b> Id: botao1
+<f> Alert "Olá" <f> Id: alerta1
+```
+
+Essa extensão permite localizar componentes específicos e utilizar bibliotecas dinâmicas, como `excluircomponente` e `alterarcomponente`, com maior controle sobre a interface.
+
+## Resumo da versão
+
+| Recurso | Descrição |
+|---|---|
+| `excluircomponente` | Remove um componente pelo ID |
+| `alterarcomponente` | Substitui um componente por uma declaração RydenScript |
+| Integração com `<function>` | Executa alterações durante a execução |
+| Preservação da posição | O novo componente ocupa o lugar do anterior |
+| Reutilização do ID | O componente substituto mantém o ID original |
+
+## Evolução do RydenScript
+
+A versão 15.1.0 representa mais um passo na evolução do RydenScript, trazendo maior controle sobre elementos da interface e permitindo que funções modifiquem páginas já construídas.
+
+**RydenScript — MaiomCorp**
+
+Criado por Daniel Saldanha.
+
+# RydenScript v15.2.0
+
+## Novidades da atualização
+
+A versão 15.2.0 amplia a interação entre os componentes da página e as funções do RydenScript.
+
+Nesta atualização, foram adicionados recursos para acessar valores de componentes através de seus IDs, permitindo criar operações e interações dinâmicas sem precisar recompilar a página inteira.
+
+## 1. Tag `<textbox>`
+
+A tag `<textbox>` permite criar campos de texto personalizados para receber informações do usuário.
+
+### Sintaxe básica
+
+```rydenscript
+<textbox> Digite seu nome <textbox>
+```
+
+### Personalização
+
+O `<textbox>` possui opções para personalizar sua aparência e posição.
+
+| Opção | Funcionalidade |
+|---|---|
+| `Id` | Define um identificador para o componente |
+| `x` | Define a posição horizontal |
+| `y` | Define a posição vertical |
+| `tamanho` | Define o tamanho do campo |
+| `fundo` | Define a cor de fundo |
+| `cor` | Define a cor do texto |
+| `fonte` | Define a fonte do texto |
+
+### Exemplo completo
+
+```rydenscript
+<textbox> Digite seu nome <textbox> Id: nome | x: 50px | y: 100px | tamanho: 250px | fundo: White | cor: Black | fonte: Arial
+```
+
+Com essas opções, é possível personalizar o campo de entrada sem precisar escrever HTML ou CSS manualmente.
+
+## 2. IDs com `^ID^`
+
+Agora é possível acessar o conteúdo de um componente através do seu ID utilizando a sintaxe `^ID^`.
+
+### Exemplo
+
+```rydenscript
+<textbox> Primeiro número <textbox> Id: n1
+```
+
+Para acessar o conteúdo desse campo:
+
+```rydenscript
+^n1^
+```
+
+O RydenScript procura o componente pelo ID dentro da página de visualização.
+
+Para campos de entrada, o valor recuperado é o conteúdo digitado pelo usuário.
+
+## 3. Integração com `<v>`
+
+A tag `<v>` recebeu suporte para utilizar IDs diretamente em suas expressões.
+
+Isso permite realizar cálculos utilizando os valores inseridos nos componentes.
+
+### Exemplo
+
+```rydenscript
+<textbox> Primeiro número <textbox> Id: n1
+<textbox> Segundo número <textbox> Id: n2
+
+<function> somar |
+<v> resultado | ^n1^ + ^n2^
+<exibir> resultado
+|
+```
+
+Nesse exemplo:
+
+1. O usuário informa o primeiro número.
+2. O usuário informa o segundo número.
+3. Ao executar a função `somar`, o RydenScript recupera os valores dos campos.
+4. A expressão matemática é calculada.
+5. O resultado é armazenado na variável `resultado`.
+6. O resultado é exibido na página.
+
+## 4. Integração com `<function>`
+
+O recurso funciona dentro de `<function>`, permitindo executar operações com os valores atuais dos componentes quando a função é chamada.
+
+### Exemplo com botão
+
+```rydenscript
+<textbox> Primeiro número <textbox> Id: n1
+<textbox> Segundo número <textbox> Id: n2
+
+<b> Somar <b> Onclick: somar
+
+<function> somar |
+<v> resultado | ^n1^ + ^n2^
+<exibir> resultado
+|
+```
+
+O botão executa a função `somar`, que utiliza os valores atuais dos campos.
+
+## 5. Compatibilidade com variáveis
+
+O `<v>` continua aceitando os recursos anteriores:
+
+- Declaração e atribuição de variáveis.
+- Operações matemáticas.
+- Utilização de outras variáveis.
+- Entrada de dados com `input`.
+- Armazenamento dos resultados em `window.rydVars`.
+
+O suporte a `^ID^` amplia essas funcionalidades sem substituir os recursos existentes.
+
+## Resumo da atualização
+
+| Recurso | Funcionalidade |
+|---|---|
+| `<textbox>` | Criação de campos de entrada |
+| `Id` | Identificação dos componentes |
+| `x` e `y` | Posicionamento |
+| `tamanho` | Personalização do tamanho |
+| `fundo` | Cor de fundo |
+| `cor` | Cor do texto |
+| `fonte` | Família tipográfica |
+| `^ID^` | Recuperação do conteúdo dos componentes |
+| `<v>` | Utilização de IDs em expressões |
+| `<function>` | Execução de operações com valores dos componentes |
+
+## Conclusão
+
+O RydenScript v15.2.0 amplia as possibilidades de criação de aplicações interativas, permitindo personalizar campos de entrada, acessar seus valores e utilizar essas informações em funções.
+
+Com essa atualização, fica mais fácil desenvolver calculadoras, formulários e outras aplicações dinâmicas utilizando a própria linguagem RydenScript.
+
+**RydenScript — código direto, produtividade e liberdade para criar.**
+
+# RydenScript v15.3.0
+
+**Uma atualização focada em recursos de programação, verificação de código, depuração e exportação independente de projetos.**
+
+Desenvolvido por **Daniel Saldanha Palheta Arraes — MaiomCorp**.
+
+---
+
+## Sobre a atualização
+
+A versão 15.3.0 do RydenScript amplia os recursos da linguagem e do seu ambiente de desenvolvimento. A atualização reúne melhorias no interpretador, execução de funções, interação com componentes, verificação de código e exportação de projetos.
+
+Um dos principais objetivos desta versão é permitir que projetos exportados continuem funcionando de maneira independente, levando consigo o mecanismo necessário para interpretar e executar o código RydenScript.
+
+## 1. Sistema de funções
+
+A linguagem passa a contar com o recurso `<function>`, permitindo criar funções personalizadas que podem ser chamadas por eventos.
+
+Exemplo:
+
+```rydenscript
+<b> Clique aqui <b> Onclick: clique
+
+<function> clique |
+  <exibir> Olá, mundo!
+|
+```
+
+Nesse exemplo:
+- `<function>` declara uma função.
+- `clique` identifica a função.
+- `Onclick` associa o evento ao componente.
+- O código dentro da função é executado quando o evento acontece.
+
+As funções podem executar comandos RydenScript, incluindo recursos e bibliotecas disponíveis no interpretador.
+
+## 2. Eventos Onclick
+
+O atributo `Onclick` permite associar funções aos componentes compatíveis.
+
+Nesta atualização, o sistema contempla:
+- `<b>`
+- `<p>`
+- `<t>`
+
+Isso permite criar interfaces interativas sem precisar escrever manualmente todo o JavaScript correspondente aos eventos.
+
+## 3. Interpolação de componentes
+
+O sistema de interpolação permite recuperar valores de componentes por meio de seus identificadores.
+
+Exemplo:
+
+```rydenscript
+<textbox> Digite seu nome <textbox> Id: nome
+
+<exibir> Olá, ^^nome^^!
+```
+
+O mecanismo permite utilizar valores dos componentes em outros elementos e comandos.
+
+A interpolação também é importante para projetos que precisam atualizar informações dinamicamente.
+
+## 4. Alteração de componentes
+
+O recurso `alterarcomponente` permite modificar componentes identificados no projeto.
+
+Exemplo:
+
+```rydenscript
+<function> atualizar |
+  <f> alterarcomponente "texto": <t> Novo conteúdo <t>
+|
+```
+
+Combinado com funções e eventos, permite criar interfaces que mudam conforme as interações do usuário.
+
+## 5. Verificação de código: `existido` e `executado`
+
+A versão 15.3.0 adiciona mecanismos para verificar informações sobre o código.
+
+### `existido`
+
+Verifica se determinado texto está presente no código-fonte do projeto.
+
+Seu comportamento considera a presença do texto no código, mesmo que ele não corresponda necessariamente a um comando válido.
+
+### `executado`
+
+Verifica se determinado comando foi executado pelo interpretador.
+
+Diferentemente de `existido`, esse mecanismo considera os comandos registrados durante a execução.
+
+### Verificação de bibliotecas
+
+O sistema também permite verificar a presença de bibliotecas no código, ampliando as possibilidades de análise dos projetos.
+
+## 6. Debugger atualizado
+
+O debugger recebe melhorias para identificar problemas no código RydenScript.
+
+Entre os recursos do sistema de depuração estão:
+- Identificação de possíveis erros de sintaxe.
+- Indicação visual de linhas problemáticas.
+- Destaque de erros por meio da cor vermelha.
+- Verificação das bibliotecas reconhecidas pelo interpretador.
+
+O objetivo é facilitar a identificação de problemas durante o desenvolvimento.
+
+## 7. Interpretador nos projetos exportados
+
+Uma das principais melhorias da v15.3.0 está no sistema de exportação.
+
+Anteriormente, um projeto exportado poderia depender de recursos disponíveis no ambiente de desenvolvimento.
+
+Com a atualização, o HTML exportado passa a incorporar o mecanismo necessário para interpretar e executar o projeto.
+
+Isso permite que o projeto carregue seu próprio ambiente de execução, sem precisar abrir o RydenScript Studio separadamente.
+
+### Como funciona
+
+1. O Studio recebe o código RydenScript.
+2. O compilador processa o código.
+3. O sistema prepara o ambiente de execução.
+4. O mecanismo do RydenScript é incorporado ao HTML exportado.
+5. O projeto abre com seu próprio ambiente de execução.
+
+O resultado é um arquivo HTML que contém o mecanismo necessário para executar o projeto.
+
+## 8. Preservação das configurações da página
+
+A exportação também preserva os metadados configurados pelo desenvolvedor.
+
+### Título
+
+```rydenscript
+<f> titulo "Minha Página"
+```
+
+Define o título do documento.
+
+### Idioma
+
+```rydenscript
+<f> idioma "pt-BR"
+```
+
+Define o idioma do documento HTML.
+
+### Ícone
+
+```rydenscript
+<f> icone "R.ico"
+```
+
+Define o ícone da página.
+
+Essas configurações são recuperadas do HTML produzido pelo compilador e utilizadas também no documento externo exportado.
+
+## 9. Bibliotecas do RydenScript
+
+O sistema de bibliotecas continua integrado ao ambiente de desenvolvimento.
+
+As bibliotecas permitem ampliar as funcionalidades dos projetos sem exigir que o desenvolvedor implemente cada recurso manualmente.
+
+A atualização também contempla a verificação das bibliotecas pelo sistema de análise do código.
+
+## 10. Compatibilidade dos projetos exportados
+
+O objetivo da exportação é entregar projetos que possam ser abertos diretamente no navegador.
+
+O HTML exportado incorpora o mecanismo de execução do RydenScript e mantém os recursos necessários para interpretar o código do projeto.
+
+Isso reduz a dependência do ambiente de desenvolvimento original.
+
+---
+
+## Objetivos da versão 15.3.0
+
+- Ampliar os recursos da linguagem.
+- Facilitar a criação de interfaces interativas.
+- Permitir a criação e execução de funções.
+- Melhorar a verificação do código-fonte.
+- Aprimorar a depuração.
+- Tornar a exportação de projetos mais independente.
+- Preservar as configurações dos documentos exportados.
+
+## Projeto oficial
+
+- **Site:** https://maiomcorp-oss.github.io/RydenScript/
+- **PWA:** https://maiomcorp-oss.github.io/RydenScriptPWA/
+- **Repositório:** https://github.com/maiomcorp-oss/RydenScript
+
+## Créditos
+
+**RydenScript** é um projeto independente desenvolvido por Daniel Saldanha Palheta Arraes, integrante do ecossistema MaiomCorp, com auxílio de inteligência artificial.
+
+**RydenScript v15.3.0 — MaiomCorp.**
 
 ---
 ## 📈 Histórico de Versões
@@ -1533,6 +2122,11 @@ Documentação das estruturas de variáveis, condições, dados, listas, repeti�
 | **v13.2.0** | Esta atualização Adicionou (Syntax Highlighting).|
 | **v13.3.0** | Esta atualização Adicionou (IntelliSense).|
 | **v14.0.0** | Esta atualização Adicionou (Debugger).|
+| **v15.0.0** | Introdução do sistema de funções <function>, integração com eventos Onclick, interpretador compartilhado, execução dinâmica na página atual e compartilhamento de variáveis entre funções.|
+| **v15.1.0** | Adição das bibliotecas dinâmicas excluircomponente, alterarcomponente e Alert. Extensão dos identificadores Id para <f>, <p>, <t> e <b>, permitindo manipular componentes durante a execução.|
+| **v15.2.0** | Introdução da tag <textbox>, com opções de personalização, recuperação de valores por ^ID^ e integração com <v> para realizar operações matemáticas utilizando dados inseridos pelo usuário.|
+| **v15.3.0** | Aprimoramento da verificação de código com existido e executado, debugger com indicação visual de erros e evolução da exportação, incorporando o mecanismo de execução aos projetos HTML e preservando título, idioma e ícone.|
+
 
 
 # 🛡️ RydenScript — Mitos e Equívocos
