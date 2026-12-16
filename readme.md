@@ -2095,6 +2095,498 @@ Isso reduz a dependência do ambiente de desenvolvimento original.
 
 **RydenScript v15.3.0 — MaiomCorp.**
 
+# RydenScript v16.0.0 — Conjuntos dinâmicos e evolução do bloco2D
+
+## 1. Introdução
+
+A versão 16.0.0 do RydenScript introduz novos recursos para criação e manipulação de interfaces, permitindo organizar componentes em grupos, modificar conjuntos dinamicamente e personalizar elementos gráficos com mais liberdade.
+
+Esta atualização também expande a biblioteca `bloco2D`, adicionando configurações de arredondamento e rotação.
+
+---
+
+## 2. Novo elemento `<conjunto>`
+
+O `<conjunto>` permite agrupar vários elementos em um único componente identificado por um ID.
+
+### Sintaxe
+
+```ryd
+<conjunto>
+  CONTEÚDO
+<conjunto> Id: nome
+```
+
+### Exemplo
+
+```ryd
+<conjunto>
+<t> Olá Mundo <t>
+<b> Meu botão <b>
+<f> bloco2D 100 100 100 100 gray normal 100
+<conjunto> Id: painel
+```
+
+Todos os elementos declarados dentro do conjunto passam a pertencer ao mesmo contêiner.
+
+### Aplicações
+
+- Agrupar elementos de interface.
+- Criar painéis.
+- Organizar telas.
+- Agrupar elementos gráficos.
+- Facilitar alterações e exclusões.
+
+---
+
+## 3. Parâmetro de visibilidade
+
+O fechamento do conjunto permite definir se ele começa visível ou oculto.
+
+### Oculto
+
+```ryd
+<conjunto> Id: painel | visivel: false
+```
+
+### Visível
+
+```ryd
+<conjunto> Id: painel | visivel: true
+```
+
+Quando não informado, o conjunto permanece visível por padrão.
+
+---
+
+## 4. Alteração dinâmica com `alterarcomponente`
+
+O comando `alterarcomponente` permite substituir o conteúdo de um conjunto existente.
+
+### Exemplo
+
+```ryd
+<f> alterarcomponente "painel": <conjunto>
+<t> Novo conteúdo <t>
+<b> Novo botão <b>
+<conjunto> Id: painel
+```
+
+Isso permite reconstruir o conteúdo de um painel sem precisar recriar toda a página.
+
+O conjunto também pode ser utilizado dentro de funções.
+
+---
+
+## 5. Exclusão com `excluircomponente`
+
+O comando `excluircomponente` permite remover um conjunto inteiro usando seu ID.
+
+### Exemplo
+
+```ryd
+<f> excluircomponente "painel"
+```
+
+Isso remove o contêiner e os elementos que estão dentro dele.
+
+---
+
+## 6. Novos parâmetros da biblioteca `bloco2D`
+
+A biblioteca `bloco2D` recebeu duas novas configurações gráficas:
+
+- **Redondice:** controla o arredondamento dos cantos do bloco.
+- **Rotação:** controla a rotação do bloco.
+
+### Nova sintaxe
+
+```ryd
+<f> bloco2D 100 100 100 100 gray normal (redondice) (rotação)
+```
+
+### Exemplo
+
+```ryd
+<f> bloco2D 100 100 100 100 blue normal 100 45
+```
+
+Nesse exemplo, o bloco possui arredondamento de 100 e rotação de 45 graus.
+
+Os dois parâmetros ampliam as possibilidades de criação de interfaces, cenários e elementos de jogos.
+
+---
+
+## 7. Exemplo prático: seletor de cores
+
+O exemplo abaixo combina conjuntos, caixas de texto, funções e alteração dinâmica de componentes.
+
+```ryd
+<page1>
+<t> Escolha a cor da sua bolinha <t>
+
+<conjunto>
+<f> bloco2D 100 100 100 100 gray normal 100
+<conjunto> Id: bolinha
+
+<textbox> Digite a cor <textbox> Id: cor | y: 250px
+<b> Ok <b> Onclick: mudar | y: 290px
+
+<function> mudar |
+<f> alterarcomponente "bolinha": <conjunto>
+<f> bloco2D 100 100 100 100 ^cor^ normal 100
+<conjunto> Id: bolinha
+|
+```
+
+O usuário digita uma cor e pressiona o botão. A função captura o valor da caixa de texto e reconstrói o conjunto com a nova cor.
+
+---
+
+## 8. Conclusão
+
+A versão 16.0.0 amplia a capacidade do RydenScript de criar interfaces dinâmicas e aplicações interativas.
+
+Com o `<conjunto>`, os desenvolvedores podem organizar componentes e manipulá-los como unidades. Já os novos parâmetros do `bloco2D` permitem criar elementos gráficos mais personalizados.
+
+**RydenScript v16.0.0 — mais controle, organização e liberdade para desenvolver.**
+
+# RydenScript v16.1.0
+
+**Uma linguagem de programação baseada em tags, criada pela MaiomCorp.**
+
+O RydenScript é uma linguagem que permite desenvolver páginas, interfaces, componentes, animações e aplicações utilizando uma sintaxe própria baseada em tags.
+
+Seu interpretador transforma os comandos RydenScript em funcionalidades executáveis no navegador.
+
+---
+
+## ✨ Principais recursos
+
+- Linguagem baseada em tags.
+- Criação e organização de interfaces.
+- Componentes 2D com suporte a rotação e cantos arredondados.
+- Variáveis e operações matemáticas.
+- Condicionais e estruturas de repetição.
+- Funções personalizadas.
+- Agrupamento de componentes com `<conjunto>`.
+- Alteração e exclusão dinâmica de componentes.
+- Controle de tempo com `<pausa>`.
+- Criação de animações por comandos sequenciais.
+- Compilação para HTML.
+
+## 🚀 Estrutura básica
+
+```rydenscript
+<page1>
+<fundo> LightBlue
+<f> idioma "pt-BR"
+<f> titulo "Minha Página"
+<f> autoAjuste
+
+<t> Olá, mundo!
+<page1>
+```
+
+### Configurações da página
+
+| Comando | Função |
+|---|---|
+| `<fundo>` | Define o fundo da página. |
+| `<f> idioma` | Define o idioma. |
+| `<f> titulo` | Define o título. |
+| `<f> autoAjuste` | Ajusta automaticamente a página. |
+
+## 📝 Textos e identificadores
+
+O comando `<t>` permite criar textos na página.
+
+```rydenscript
+<t> Olá, mundo! <t> x: 20px | Id: texto
+```
+
+O parâmetro `Id:` permite identificar o componente.
+
+## 📦 Conjuntos
+
+A tag `<conjunto>` permite agrupar vários componentes em uma única estrutura.
+
+```rydenscript
+<conjunto>
+<f> bloco2D 100 100 50 50 gray normal 10
+<t> Meu bloco
+<conjunto> Id: painel
+```
+
+### Visibilidade
+
+O conjunto aceita o parâmetro `visivel:`.
+
+```rydenscript
+<conjunto>
+<t> Painel oculto
+<conjunto> Id: painel | visivel: false
+```
+
+## 🔄 Alteração de componentes
+
+O comando `<f> alterarcomponente` permite substituir o conteúdo de um componente identificado por ID.
+
+```rydenscript
+<f> alterarcomponente "painel":<conjunto>
+<t> Novo conteúdo
+<conjunto> Id: painel
+```
+
+A alteração pode ser executada dentro ou fora de uma `<function>`.
+
+## 🗑️ Exclusão de componentes
+
+O comando `<f> excluircomponente` remove um componente identificado por ID.
+
+```rydenscript
+<f> excluircomponente "painel"
+```
+
+## ⏱️ Controle de tempo
+
+O comando `<pausa>` define um intervalo de espera em milissegundos.
+
+```rydenscript
+<pausa> 100
+<f> excluircomponente "painel"
+```
+
+Também pode ser utilizado em funções para organizar operações sequenciais.
+
+## ⚙️ Funções
+
+As funções permitem agrupar comandos e executá-los por meio de eventos ou chamadas.
+
+```rydenscript
+<b> Executar <b> Onclick: executar | Id: btn
+
+<function> executar |
+<t> Função executada!
+|
+```
+
+## 🧊 Componentes 2D
+
+O comando `bloco2D` permite criar componentes gráficos retangulares.
+
+Sintaxe:
+
+```rydenscript
+<f> bloco2D x y largura altura cor (função) (redondice) (rotação)
+```
+
+Exemplo:
+
+```rydenscript
+<f> bloco2D 100 100 50 50 gray normal 10 45
+```
+
+O exemplo cria um bloco com cantos arredondados e rotação de 45 graus.
+
+## 🎬 Criando animações
+
+É possível combinar `<pausa>` e `<f> alterarcomponente` para criar animações.
+
+```rydenscript
+<function> animacao |
+<pausa> 100
+<f> alterarcomponente "bloco":<conjunto>
+<f> bloco2D 100 100 50 50 gray normal 10 10
+<conjunto> Id: bloco
+
+<pausa> 200
+<f> alterarcomponente "bloco":<conjunto>
+<f> bloco2D 100 100 50 50 gray normal 10 50
+<conjunto> Id: bloco
+
+<pausa> 300
+<f> alterarcomponente "bloco":<conjunto>
+<f> bloco2D 100 100 50 50 gray normal 10 90
+<conjunto> Id: bloco
+|
+```
+
+Essa técnica permite criar animações modificando componentes ao longo do tempo, sem precisar escrever JavaScript diretamente.
+
+## 🛠️ Tecnologias utilizadas
+
+- HTML
+- CSS
+- JavaScript
+- PowerShell (integrações para Windows)
+
+## 🏢 Créditos
+
+**RydenScript** é um projeto independente desenvolvido por Daniel Saldanha, sob a identidade MaiomCorp.
+
+Versão documentada: **16.1.0**
+
+# RydenScript v16.2.0
+
+### Atualização de estabilidade — Variáveis e entrada de dados
+
+A RydenScript v16.2.0 é uma atualização focada na correção e estabilidade do interpretador, especialmente no sistema de variáveis e na entrada de dados.
+
+O objetivo desta versão é garantir que os programas consigam declarar variáveis, receber informações do usuário e utilizar esses valores durante a execução.
+
+---
+
+## 1. Objetivos da versão
+
+A versão 16.2.0 concentra seu desenvolvimento em:
+
+- Corrigir problemas na declaração de variáveis com `<v>`.
+- Corrigir o funcionamento do comando `input`.
+- Melhorar a captura de informações digitadas pelo usuário.
+- Garantir o funcionamento das variáveis durante a execução.
+- Testar operações matemáticas utilizando valores recebidos por entrada.
+
+## 2. Sistema de variáveis
+
+O comando `<v>` permite declarar variáveis e armazenar valores.
+
+### Sintaxe
+
+```ryd
+<v> nome | valor
+```
+
+### Exemplo
+
+```ryd
+<v> n1 | 10
+<v> n2 | 20
+
+<exibir> n1
+<exibir> n2
+```
+
+As variáveis podem ser utilizadas posteriormente em expressões e operações.
+
+## 3. Entrada de dados — input
+
+A entrada de dados permite solicitar informações ao usuário durante a execução do programa.
+
+### Sintaxe
+
+```ryd
+<v> variavel | input "Mensagem"
+```
+
+### Exemplo
+
+```ryd
+<v> nome | input "Digite seu nome"
+
+<exibir> nome
+```
+
+Nesse exemplo:
+1. O programa solicita o nome do usuário.
+2. O usuário informa um valor.
+3. O valor recebido é armazenado na variável `nome`.
+4. O comando `<exibir>` apresenta o conteúdo da variável.
+
+## 4. Exemplo prático — Sistema de notas
+
+O exemplo abaixo utiliza entrada de dados, variáveis, operações matemáticas e condições.
+
+```ryd
+<page1>
+
+<v> n1 | input "Digite a nota do primeiro trimestre"
+<v> n2 | input "Digite a nota do segundo trimestre"
+<v> n3 | input "Digite a nota do terceiro trimestre"
+
+<v> resultado | n1 + n2 + n3
+
+<exibir> resultado
+
+<se> resultado <= 18 | <exibir> Recuperação
+<se> resultado > 18 | <exibir> Passou na matéria
+```
+
+O programa recebe três valores, calcula a soma e verifica o resultado.
+
+**Observação:** as entradas precisam ser interpretadas numericamente para que as operações matemáticas funcionem corretamente.
+
+## 5. Escopo de desenvolvimento
+
+A v16.2.0 possui um escopo específico: corrigir os recursos existentes, sem adicionar uma grande quantidade de novas funcionalidades.
+
+| Recurso | Objetivo |
+|---|---|
+| `<v>` | Correção das variáveis |
+| `input` | Correção da entrada de dados |
+| Operações | Testes com valores armazenados |
+| Interpretador | Maior estabilidade |
+
+## 6. Próxima versão — v16.3.0
+
+A v16.3.0 terá um objetivo diferente: ampliar o reconhecimento de comandos no debugger.
+
+Entre os objetivos planejados estão:
+
+- Adicionar os demais comandos do RydenScript ao debugger.
+- Melhorar o reconhecimento das instruções.
+- Evitar problemas de interpretação de linhas.
+- Aprimorar a identificação de erros.
+
+As mudanças do debugger ficam reservadas para a v16.3.0.
+
+---
+
+## 7. Conclusão
+
+A RydenScript v16.2.0 representa uma etapa de estabilização do interpretador.
+
+Em vez de adicionar funcionalidades sem antes corrigir os recursos existentes, esta atualização prioriza a confiabilidade das variáveis e da entrada de dados.
+
+**RydenScript — MaiomCorp**
+
+*Uma linguagem criada para simplificar o desenvolvimento de aplicações.*
+
+# RydenScript v16.3.0
+
+## Atualização do Debugger
+
+A versão 16.3.0 do RydenScript traz melhorias no sistema de depuração, ampliando o reconhecimento de comandos, tags e bibliotecas da linguagem.
+
+### 🔍 1. Reconhecimento de bibliotecas
+
+O Debugger foi atualizado para reconhecer as bibliotecas disponíveis no RydenScript, permitindo identificar seus nomes durante a análise do código.
+
+### 🧩 2. Reconhecimento de novas tags
+
+Foram adicionadas novas tags ao sistema de reconhecimento do Debugger, incluindo:
+
+- `<image>`
+- `<video>`
+
+Também foram considerados os comandos `<iframe>` e `<P2P>`.
+
+### 📄 3. Comandos especiais
+
+O reconhecimento foi ampliado para incluir comandos especiais, como:
+
+- Paginação (`pagina` / `pagiamento`).
+- Comandos de gerenciamento de páginas.
+- Outros comandos disponíveis no interpretador.
+
+### 🎯 Objetivo da atualização
+
+Tornar o Debugger mais completo e compatível com os recursos disponíveis na linguagem RydenScript, ampliando sua capacidade de reconhecer os elementos utilizados pelos desenvolvedores.
+
+---
+
+**RydenScript v16.3.0 — Debugger mais completo, reconhecimento ampliado.**
+
 ---
 ## 📈 Histórico de Versões
 
@@ -2126,6 +2618,12 @@ Isso reduz a dependência do ambiente de desenvolvimento original.
 | **v15.1.0** | Adição das bibliotecas dinâmicas excluircomponente, alterarcomponente e Alert. Extensão dos identificadores Id para <f>, <p>, <t> e <b>, permitindo manipular componentes durante a execução.|
 | **v15.2.0** | Introdução da tag <textbox>, com opções de personalização, recuperação de valores por ^ID^ e integração com <v> para realizar operações matemáticas utilizando dados inseridos pelo usuário.|
 | **v15.3.0** | Aprimoramento da verificação de código com existido e executado, debugger com indicação visual de erros e evolução da exportação, incorporando o mecanismo de execução aos projetos HTML e preservando título, idioma e ícone.|
+| **v16.0.0** |Introdução da tag <conjunto> para agrupar componentes, suporte à visibilidade de conjuntos, alteração e exclusão dinâmica de componentes e novos parâmetros de arredondamento e rotação para a biblioteca bloco2D.|
+| **v16.1.0** |Evolução dos recursos de interfaces e componentes, melhorias na manipulação dinâmica de elementos, controle de execução com <pausa> e criação de animações por comandos sequenciais utilizando funções e bloco2D.|
+| **v16.2.0** |Correções e estabilização do sistema de variáveis <v> e implementação do funcionamento de input, permitindo receber dados do usuário, armazená-los em variáveis e utilizá-los em operações matemáticas.|
+| **v16.3.0** |Expansão do Debugger, com reconhecimento ampliado das bibliotecas RydenScript, inclusão das tags <image> e <video>, reconhecimento de <iframe> e <P2P> e suporte a comandos especiais, incluindo paginação.|
+
+
 
 
 
