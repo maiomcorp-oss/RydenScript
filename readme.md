@@ -2618,10 +2618,10 @@ Tornar o Debugger mais completo e compatível com os recursos disponíveis na li
 | **v15.1.0** | Adição das bibliotecas dinâmicas excluircomponente, alterarcomponente e Alert. Extensão dos identificadores Id para <f>, <p>, <t> e <b>, permitindo manipular componentes durante a execução.|
 | **v15.2.0** | Introdução da tag <textbox>, com opções de personalização, recuperação de valores por ^ID^ e integração com <v> para realizar operações matemáticas utilizando dados inseridos pelo usuário.|
 | **v15.3.0** | Aprimoramento da verificação de código com existido e executado, debugger com indicação visual de erros e evolução da exportação, incorporando o mecanismo de execução aos projetos HTML e preservando título, idioma e ícone.|
-| **v16.0.0** |Introdução da tag <conjunto> para agrupar componentes, suporte à visibilidade de conjuntos, alteração e exclusão dinâmica de componentes e novos parâmetros de arredondamento e rotação para a biblioteca bloco2D.|
-| **v16.1.0** |Evolução dos recursos de interfaces e componentes, melhorias na manipulação dinâmica de elementos, controle de execução com <pausa> e criação de animações por comandos sequenciais utilizando funções e bloco2D.|
-| **v16.2.0** |Correções e estabilização do sistema de variáveis <v> e implementação do funcionamento de input, permitindo receber dados do usuário, armazená-los em variáveis e utilizá-los em operações matemáticas.|
-| **v16.3.0** |Expansão do Debugger, com reconhecimento ampliado das bibliotecas RydenScript, inclusão das tags <image> e <video>, reconhecimento de <iframe> e <P2P> e suporte a comandos especiais, incluindo paginação.|
+| **v16.0.0** | Introdução de `<conjunto>`, manipulação dinâmica de componentes e evolução do `bloco2D` com arredondamento e rotação. |
+| **v16.1.0** | Melhorias nos componentes, funções, controle de tempo e criação de animações sequenciais. |
+| **v16.2.0** | Correções no sistema de variáveis `<v>` e implementação de `input` para entrada de dados. |
+| **v16.3.0** | Expansão do Debugger, reconhecimento de bibliotecas, novas tags e comandos especiais. |
 
 
 
