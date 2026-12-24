@@ -2622,6 +2622,10 @@ Tornar o Debugger mais completo e compatível com os recursos disponíveis na li
 | **v16.1.0** | Melhorias nos componentes, funções, controle de tempo e criação de animações sequenciais. |
 | **v16.2.0** | Correções no sistema de variáveis `<v>` e implementação de `input` para entrada de dados. |
 | **v16.3.0** | Expansão do Debugger, reconhecimento de bibliotecas, novas tags e comandos especiais. |
+| **v17.0.0** | Evolução do sistema de execução, permitindo chamar funções com <exibir>, executar comandos diretamente com <se> e acessar valores de variáveis por identificadores usando ^id^. |
+| **v17.1.0** | Aprimoramento da interpretação e análise de textos com os operadores :tiver, :for e :prioridade, permitindo reconhecimento de palavras-chave, classificação de informações e criação de sistemas de inteligência artificial baseados em regras. |
+| **v17.2.0** | Introdução do reconhecimento e captura de padrões de código com :code, combinação de termos com pergunta:ligar e melhorias no <textbox>, incluindo edição multilinha, largura e altura personalizadas. |
+| **v17.3.0** | Introdução do storagecomponente, sistema de armazenamento persistente para elementos <conjunto>, com validação de IDs e proteção contra a restauração de componentes inexistentes. |
 
 
 
