@@ -2587,6 +2587,711 @@ Tornar o Debugger mais completo e compatível com os recursos disponíveis na li
 
 **RydenScript v16.3.0 — Debugger mais completo, reconhecimento ampliado.**
 
+# RydenScript v17.0.0
+### Nova geração de execução e variáveis
+
+A **RydenScript v17.0.0** chegou trazendo melhorias importantes para a execução de código, chamadas de funções e utilização de variáveis.
+
+Nesta versão, o programador ganha mais liberdade para executar comandos diretamente, reutilizar funções e acessar valores por identificadores.
+
+---
+
+## 1. Execução de funções com `<exibir>`
+
+Agora o comando `<exibir>` também pode chamar funções declaradas com `<function>`.
+
+### Exemplo:
+
+```rydenscript
+<function> saudacao |
+<exibir> Olá mundo <exibir>
+|
+
+<exibir> saudacao
+```
+
+Nesse exemplo, a função `saudacao` é declarada e posteriormente executada através de `<exibir>`.
+
+**Novidade:** `<exibir>` deixa de ser limitado à apresentação de conteúdo e também permite chamar funções.
+
+---
+
+## 2. Execução direta com `<se>`
+
+O comando `<se>` agora consegue executar comandos RydenScript diretamente quando sua condição é verdadeira.
+
+### Exemplo:
+
+```rydenscript
+<v> numero | 1
+
+<se> numero = 1 | <t> O número é 1.
+```
+
+Quando `numero` possui o valor `1`, o conteúdo depois do separador `|` é executado.
+
+Isso permite utilizar comandos sem precisar colocá-los dentro de `<exibir>`.
+
+---
+
+## 3. Variáveis com identificadores de resultado
+
+As variáveis declaradas com `<v>` agora recebem um ID de resultado.
+
+Esse identificador permite acessar o valor da variável utilizando a sintaxe `^id^` em diferentes partes do código.
+
+### Exemplo:
+
+```rydenscript
+<v> numero | 100
+<v> nome | Maiom
+
+<t> Número: ^numero^
+<t> Nome: ^nome^
+```
+
+Os identificadores `numero` e `nome` permitem reutilizar os valores armazenados nas variáveis.
+
+**Novidade:** os valores podem ser chamados diretamente em outros comandos RydenScript usando `^id^`.
+
+---
+
+## 4. Resumo das novidades
+
+| Recurso | Novidade |
+|---|---|
+| `<exibir>` | Pode chamar funções |
+| `<se>` | Executa comandos quando a condição é verdadeira |
+| `<v>` | Variáveis recebem IDs de resultado |
+| `^id^` | Permite acessar valores das variáveis |
+
+---
+
+## Conclusão
+
+A RydenScript v17.0.0 representa uma evolução na flexibilidade da linguagem.
+
+Com funções reutilizáveis, execução condicional direta e identificadores de resultado, os desenvolvedores podem escrever códigos mais dinâmicos e organizar melhor seus projetos.
+
+**RydenScript v17.0.0 — Mais liberdade para programar.**
+
+Projeto independente desenvolvido pela MaiomCorp.
+
+# RydenScript v17.1.0
+## Documentação oficial — Sistema de interpretação e análise de dados
+
+**Desenvolvido por:** MaiomCorp  
+**Versão:** 17.1.0
+
+---
+
+## 1. Introdução
+
+A RydenScript v17.1.0 introduz um conjunto de recursos para ampliar as possibilidades de interpretação de textos, identificação de palavras-chave, classificação de informações e desenvolvimento de sistemas de inteligência artificial baseados em regras.
+
+A atualização expande as capacidades da estrutura `<se>`, adicionando três condições:
+
+- `:tiver`
+- `:for`
+- `:prioridade`
+
+Esses recursos permitem criar sistemas capazes de analisar informações e executar ações de acordo com o conteúdo recebido.
+
+## 2. Condição `:tiver`
+
+A condição `:tiver` verifica se uma variável contém determinado termo.
+
+**Sintaxe:**
+
+```ryd
+<se> variável:tiver = palavra | ação
+```
+
+**Exemplo:**
+
+```ryd
+<v> mensagem | "Eu gosto de programação"
+
+<se> mensagem:tiver = programação | <exibir> Palavra encontrada!
+```
+
+**Resultado:**
+
+```text
+Palavra encontrada!
+```
+
+A condição é útil para:
+- Identificação de palavras-chave.
+- Pesquisa em textos.
+- Classificação de informações.
+- Reconhecimento de termos em mensagens.
+
+## 3. Condição `:for`
+
+A condição `:for` permite verificar várias alternativas. Basta uma delas corresponder para executar a ação.
+
+**Sintaxe:**
+
+```ryd
+<se> variável:for = termo1 & termo2 & termo3 | ação
+```
+
+**Exemplo:**
+
+```ryd
+<v> pergunta | "Quero aprender programação"
+
+<se> pergunta:for = programação & Python & JavaScript | <exibir> Assunto relacionado à programação!
+```
+
+Nesse exemplo, a condição é satisfeita porque a palavra `programação` aparece na variável.
+
+**Aplicações:**
+- Reconhecimento de diferentes formas de expressão.
+- Identificação de categorias.
+- Sistemas de respostas automáticas.
+- Classificação de textos por alternativas.
+
+## 4. Condição `:prioridade`
+
+A condição `:prioridade` permite definir uma regra prioritária.
+
+Quando uma condição prioritária corresponde, as demais condições da avaliação daquela mensagem deixam de ser executadas.
+
+**Sintaxe:**
+
+```ryd
+<se> variável:prioridade = termo | ação
+```
+
+**Exemplo:**
+
+```ryd
+<se> pergunta:prioridade = socorro | <exibir> RydenScript: OQ HOUVE!!??
+
+<se> pergunta:tiver = socorro | <exibir> Como posso ajudar?
+```
+
+Quando a palavra `socorro` é identificada pela condição prioritária, somente sua ação deve ser executada.
+
+**Aplicações:**
+- Tratamento de intenções prioritárias.
+- Controle de respostas.
+- Prevenção de respostas genéricas concorrentes.
+- Organização de regras de interpretação.
+
+## 5. Aplicação em inteligência artificial
+
+A combinação das três condições permite construir sistemas de interpretação baseados em regras.
+
+**Exemplo de um sistema simples:**
+
+```ryd
+<se> pergunta:prioridade = socorro | <exibir> RydenScript: OQ HOUVE!!??
+
+<se> pergunta:ligar = quero & programar | <exibir> Você quer aprender programação!
+
+<se> pergunta:for = Python & JavaScript & PHP | <exibir> Vamos falar sobre linguagens de programação!
+
+<se> pergunta:tiver = oi | <exibir> Olá! Como você está?
+```
+
+Esse tipo de estrutura permite que o desenvolvedor defina como o sistema deve interpretar diferentes mensagens.
+
+## 6. Aplicação em análise de dados
+
+Os recursos também podem ser utilizados para analisar textos e identificar informações específicas.
+
+**Exemplo:**
+
+```ryd
+<v> dado | "A programação evolui muito"
+
+<se> dado:tiver = ajuda | <exibir> Tem ajuda
+
+<se> dado:tiver = programação | <exibir> Tem programação
+
+<se> dado:tiver = tecnologia | <exibir> Tem tecnologia
+```
+
+**Resultado esperado:**
+
+```text
+Tem programação
+```
+
+O sistema identifica quais palavras estão presentes no conteúdo da variável.
+
+Isso permite desenvolver ferramentas de:
+- Identificação de palavras-chave.
+- Classificação textual.
+- Pesquisa de informações.
+- Análise de comentários e mensagens.
+
+## 7. Conclusão
+
+A RydenScript v17.1.0 amplia o uso da linguagem para além da execução tradicional de comandos.
+
+Com `:tiver`, `:for` e `:prioridade`, o desenvolvedor pode construir sistemas baseados em interpretação de informações, classificação textual e regras de decisão.
+
+A atualização estabelece uma base para o desenvolvimento de projetos de inteligência artificial simbólica e análise de dados dentro do ecossistema RydenScript.
+
+---
+
+**RydenScript v17.1.0 — MaiomCorp**  
+*Programação, interpretação e inteligência baseada em regras.*
+
+# RydenScript Studio v17.2.0
+## Documentação oficial
+
+**MaiomCorp — Daniel Saldanha**
+
+A versão 17.2.0 do RydenScript Studio amplia os recursos de interpretação, reconhecimento de código e construção de interfaces. Esta atualização permite trabalhar com padrões personalizados, analisar textos e criar editores de código utilizando a própria linguagem.
+
+---
+
+# 1. Operador `:code`
+
+O operador `:code` permite reconhecer e capturar trechos de código a partir de um padrão definido pelo programador.
+
+Diferentemente de um reconhecimento limitado a comandos específicos, ele pode trabalhar com diferentes sintaxes, inclusive com a própria sintaxe RydenScript.
+
+### Sintaxe
+
+```ryd
+<se> variavel:code = PADRAO("/\") | :valorId: destino
+```
+
+- `variavel`: variável que contém o código analisado.
+- `:code`: ativa o reconhecimento de padrão.
+- `PADRAO`: trecho que deve ser reconhecido.
+- `/\`: delimitadores da área que será capturada.
+- `:valorId:`: define o identificador que receberá o conteúdo capturado.
+
+### Exemplo com print
+
+```ryd
+<textbox> Digite código <textbox> Id: codigo
+
+<function> Compilar |
+<v> codigo | ^codigo^
+
+<se> codigo:code = print("/\") | :valorId: valorprint
+<se> codigo:tiver = print | <p> ^valorprint^ <p>
+|
+```
+
+Se o usuário digitar:
+
+```text
+print("Olá RydenScript")
+```
+
+O padrão captura o conteúdo correspondente para a variável `valorprint`.
+
+### Exemplo com a própria sintaxe RydenScript
+
+```ryd
+<se> codigo:code = <exibir> /\ | :valorId: mensagem
+```
+
+Isso permite criar interpretadores personalizados para diferentes linguagens.
+
+---
+
+# 2. Operador `:tiver`
+
+O operador `:tiver` verifica se uma variável contém determinado texto.
+
+### Sintaxe
+
+```ryd
+<se> variavel:tiver = texto | comando
+```
+
+### Exemplo
+
+```ryd
+<v> frase | "A programação evolui muito"
+
+<se> frase:tiver = programação | <exibir> Encontrou programação!
+```
+
+O reconhecimento não depende de letras maiúsculas ou minúsculas.
+
+Também permite reconhecer palavras ou trechos dentro de frases maiores.
+
+---
+
+# 3. Operador `pergunta:ligar`
+
+O operador `pergunta:ligar` permite combinar termos obrigatórios em uma condição.
+
+O caractere `&` representa a necessidade de encontrar todos os termos definidos.
+
+### Exemplo
+
+```ryd
+<se> pergunta:ligar = ajuda & programação | <exibir> Posso ajudar com programação!
+```
+
+Nesse exemplo, a condição exige que os dois termos estejam presentes.
+
+A ordem dos termos não altera a condição.
+
+Se um dos termos estiver ausente, a condição não será executada.
+
+---
+
+# 4. `<textbox>` — Editor de texto
+
+O componente `<textbox>` recebeu suporte a dois modos de edição:
+
+- `linha`: campo de texto de uma única linha.
+- `bloco`: área de texto multilinha, semelhante ao Bloco de Notas.
+
+### Modo linha
+
+```ryd
+<textbox> Digite seu nome <textbox> Id: nome | modo: linha
+```
+
+### Modo bloco
+
+```ryd
+<textbox> Digite seu código <textbox> Id: codigo | modo: bloco
+```
+
+O modo bloco permite escrever textos com várias linhas e utilizar a tecla Enter.
+
+## 4.1. Parâmetros de dimensão
+
+Agora é possível definir a largura e a altura individualmente.
+
+| Parâmetro | Função |
+|---|---|
+| `largura` | Define a largura do componente. |
+| `altura` | Define a altura do componente. |
+| `modo` | Define o modo de edição. |
+
+Exemplo:
+
+```ryd
+<textbox> Digite código RydenScript <textbox> Id: codigo | altura: 200px | largura: 300px | modo: bloco
+```
+
+## 4.2. Parâmetros visuais
+
+O componente também permite configurar:
+
+| Parâmetro | Função |
+|---|---|
+| `cor` | Cor do texto. |
+| `fundo` | Cor de fundo. |
+| `fonte` | Família tipográfica. |
+| `x` | Posição horizontal. |
+| `y` | Posição vertical. |
+| `tamanho` | Largura, mantendo compatibilidade com projetos antigos. |
+
+Exemplo:
+
+```ryd
+<textbox> Código <textbox> Id: codigo | modo: bloco | largura: 500px | altura: 300px | fundo: green | fonte: Consolas
+```
+
+---
+
+# 5. Criação de editores com RydenScript
+
+Com o modo bloco, os componentes de interface e os recursos de páginas e conjuntos, é possível criar ambientes de edição dentro de projetos RydenScript.
+
+### Exemplo: editor com preview
+
+```ryd
+<page1>
+
+<b> Executar <b> Onclick: Compilar
+
+<textbox> Digite código RydenScript <textbox> Id: codigo | altura: 200px | largura: 300px | modo: bloco
+
+<function> Compilar |
+<v> codigo | ^codigo^
+<f> pagina page2
+
+<conjunto>
+^codigo^
+<conjunto> Id: preview
+|
+
+<function> apagar |
+<f> excluircomponente "preview"
+<f> pagina page1
+|
+
+<page2>
+
+<b> Voltar <b> page1 | Onclick: apagar
+```
+
+Esse exemplo apresenta uma estrutura de editor com duas páginas:
+
+1. Página de edição: recebe o código digitado.
+2. Página de visualização: apresenta o conteúdo inserido no conjunto `preview`.
+
+**Observação:** a inserção do código no conjunto não significa, por si só, que ele será interpretado como um novo programa. Para executar código dinamicamente, é necessário integrá-lo ao interpretador.
+
+---
+
+# 6. Compatibilidade
+
+A atualização preserva a proposta de compatibilidade com projetos anteriores.
+
+- O modo padrão do `<textbox>` continua sendo `linha`.
+- O parâmetro antigo `tamanho` continua disponível.
+- O operador `:tiver` permanece disponível.
+- Os padrões personalizados do `:code` permitem ampliar os interpretadores criados pelos programadores.
+
+---
+
+# 7. Resumo da versão 17.2.0
+
+| Recurso | Descrição |
+|---|---|
+| `:code` | Reconhecimento e captura de padrões de código. |
+| `:tiver` | Reconhecimento de texto contido em variáveis. |
+| `pergunta:ligar` | Combinação de termos obrigatórios com `&`. |
+| `modo: linha` | Campo de texto de uma linha. |
+| `modo: bloco` | Editor de texto multilinha. |
+| `largura` | Controle da largura do textbox. |
+| `altura` | Controle da altura do textbox. |
+| Editores próprios | Possibilidade de criar ambientes de edição usando RydenScript. |
+
+---
+
+# Conclusão
+
+O RydenScript Studio v17.2.0 amplia as possibilidades de criação de sistemas, interpretadores e ferramentas desenvolvidas dentro da própria linguagem.
+
+Com reconhecimento de padrões, análise textual e edição multilinha, o RydenScript avança em direção à criação de ferramentas capazes de trabalhar com sua própria sintaxe.
+
+**RydenScript Studio v17.2.0 — Desenvolvendo ferramentas com a própria linguagem.**
+
+MaiomCorp © 2026.
+
+# RydenScript Studio v17.3.0
+## Documentação oficial
+
+# RydenScript v17.3.0
+
+**Desenvolvido por:** Daniel Saldanha Palheta Arraes  
+**Organização:** MaiomCorp  
+**Tipo:** Linguagem de programação  
+**Versão:** 17.3.0
+
+---
+
+## 1. Sobre a versão
+
+A RydenScript v17.3.0 é uma atualização que aprimora o gerenciamento de componentes e introduz um sistema de armazenamento persistente para elementos `<conjunto>`.
+
+O objetivo é permitir que programadores salvem alterações em conjuntos e recuperem essas alterações quando a página for carregada novamente.
+
+## 2. StorageComponente
+
+O `storagecomponente` é um recurso que permite salvar um elemento `<conjunto>` no armazenamento local do navegador.
+
+### Sintaxe
+
+```ryd
+<f> storagecomponente salvar "ID"
+```
+
+- `storagecomponente`: identifica o sistema de armazenamento.
+- `salvar`: executa a operação de salvamento.
+- `"ID"`: identifica o conjunto que será armazenado.
+
+### Exemplo
+
+```ryd
+<page1>
+<fundo> LightBlue
+
+<conjunto>
+<t> Olá Mundo <t>
+<b> Clique aqui <b>
+<conjunto> Id: painel
+
+<f> storagecomponente salvar "painel"
+```
+
+Nesse exemplo, o conjunto identificado como `painel` será armazenado.
+
+## 3. Persistência de componentes
+
+O sistema utiliza o `localStorage` do navegador para guardar os dados do conjunto.
+
+Isso permite preservar o estado armazenado mesmo após recarregar a página, respeitando a origem e o armazenamento do navegador.
+
+## 4. Validação de conjuntos
+
+O StorageComponente possui verificações para impedir operações indevidas.
+
+Suas regras incluem:
+
+- Somente elementos `<conjunto>` podem ser salvos.
+- O ID precisa identificar um conjunto existente.
+- A restauração exige que o ID exista no código atual.
+- O elemento atual precisa ser um `<conjunto>`.
+- O elemento armazenado também precisa ser um `<conjunto>`.
+
+## 5. Proteção contra componentes inexistentes
+
+Uma das principais correções da v17.3.0 é impedir que conjuntos apagados sejam recriados automaticamente durante a restauração.
+
+Se o ID não existir no documento atual, o sistema simplesmente ignora aquele registro.
+
+Isso evita que componentes antigos continuem reaparecendo mesmo depois de terem sido removidos do código.
+
+## 6. Compatibilidade
+
+O StorageComponente foi desenvolvido para trabalhar com elementos `<conjunto>` do RydenScript.
+
+Não deve ser utilizado como mecanismo de armazenamento de componentes individuais, como `<t>`, `<b>` ou `<p>`.
+
+## 7. Objetivo da v17.3.0
+
+A versão 17.3.0 busca oferecer maior controle sobre os componentes criados pelos programadores, permitindo armazenamento persistente sem comprometer a estrutura atual da página.
+
+---
+
+**RydenScript v17.3.0**
+
+*Uma linguagem criada para dar liberdade à criação de outras linguagens.*
+
+**MaiomCorp — Desenvolvimento independente.**
+
+
+# RydenScript — Dicas e Gambiarras
+
+Repositório de dicas, truques e soluções alternativas para desenvolvedores RydenScript.
+
+## Dica 1 — Reutilização de funções com `<function>`
+
+Se sua função estiver sendo chamada por meio de um botão (`<b>`) e apresentar erros ao ser executada mais de uma vez, utilize esta dica.
+
+**Como resolver:**
+
+1. Atribua um `Id` ao botão, por exemplo `btn`.
+2. Dentro da função (`<function>`), adicione o seguinte comando:
+
+```rydenscript
+<f> excluircomponente "btn"
+```
+
+**Resultado:**
+
+Após fazer isso, sua função poderá ser executada repetidamente.
+
+O botão será excluído e gerado automaticamente pelo RydenScript, permitindo novas execuções e evitando o acúmulo dos botões anteriores.
+
+**Observação:** esta técnica é importante para funções acionadas por botões que precisam permitir múltiplas execuções.
+
+
+## Dica 2 — Separação de componentes com `<p>`
+
+Esta dica é geralmente utilizada nas versões antigas do RydenScript, quando ainda não existiam parâmetros de coordenadas para componentes, como `X` e `Y`.
+
+**Como funciona:**
+
+Se dois componentes estiverem aparecendo na mesma linha, adicione um comando `<p>` entre eles para criar uma quebra de linha e separá-los.
+
+**Exemplo antes:**
+
+```rydenscript
+<textbox> <textbox>
+<textbox> <textbox>
+<b> btn <b>
+```
+
+**Exemplo depois:**
+
+```rydenscript
+<textbox>
+<p>
+<textbox>
+<p>
+<textbox>
+<p>
+<textbox>
+<p>
+<b> btn <b>
+```
+
+**Resultado:**
+
+O comando `<p>` separa os componentes, fazendo com que cada um fique em uma linha diferente.
+
+**Observação:** essa técnica é especialmente útil em projetos desenvolvidos nas versões antigas do RydenScript, que não possuíam posicionamento individual por coordenadas.
+
+## Dica 3 — Criando animações com `<pausa>` e `<alterarcomponente>`
+
+Se você deseja criar animações no RydenScript, mas ainda não existe uma biblioteca de animação específica para o que deseja fazer, utilize `<pausa>` junto com a biblioteca `<f> alterarcomponente`.
+
+**Como funciona:**
+
+Você pode alterar as propriedades de um componente após determinado intervalo de tempo, criando movimentos e mudanças visuais.
+
+**Exemplo:**
+
+```rydenscript
+<t> Texto <t> x: 10px | Id: texto
+<pausa> 1000
+<f> alterarcomponente "texto": <t> Texto <t> x: 90px | Id: texto
+```
+
+**Explicação:**
+
+1. O RydenScript cria um texto com o `Id` chamado `texto`.
+2. Sua coordenada inicial `X` é de 10 pixels.
+3. O comando `<pausa> 1000` aguarda 1000 milissegundos (1 segundo).
+4. A biblioteca `alterarcomponente` recria o texto com a coordenada `X` alterada para 90 pixels.
+
+**Resultado:**
+
+O texto muda de posição, passando de X = 10px para X = 90px.
+
+**Observação:** essa técnica permite criar animações simples utilizando os próprios recursos do RydenScript, sem depender de uma biblioteca de animação dedicada.
+
+## Dica 4 — Atribuindo Id a componentes com `<conjunto>`
+
+Esta dica é muito útil quando você deseja alterar ou excluir um componente que não permite atribuir um `Id` diretamente.
+
+**Exemplo:**
+
+Um `<iframe>` não permite atribuir um `Id` diretamente:
+
+```rydenscript
+<iframe> url "..." <iframe>
+```
+
+**Como resolver:**
+
+Utilize `<conjunto>` para envolver o componente e atribuir um identificador ao conjunto:
+
+```rydenscript
+<conjunto>
+<iframe> url "..." <iframe>
+<conjunto> Id: iframe
+```
+
+**Resultado:**
+
+Agora você pode utilizar o `Id` `iframe` para manipular o conjunto, permitindo excluir ou alterar o componente que está dentro dele.
+
+**Observação:** com `<conjunto>`, você pode atribuir um `Id` a praticamente qualquer componente ou conteúdo do RydenScript, mesmo quando ele não permite receber um identificador diretamente.
+
+
 ---
 ## 📈 Histórico de Versões
 
