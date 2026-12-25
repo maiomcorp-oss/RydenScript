@@ -3291,6 +3291,109 @@ Agora você pode utilizar o `Id` `iframe` para manipular o conjunto, permitindo 
 
 **Observação:** com `<conjunto>`, você pode atribuir um `Id` a praticamente qualquer componente ou conteúdo do RydenScript, mesmo quando ele não permite receber um identificador diretamente.
 
+# RydenScript Studio v18.0.0
+## Documentação oficial
+
+**Desenvolvido por:** Daniel Saldanha Palheta Arraes  
+**Projeto:** MaiomCorp  
+**Versão:** 18.0.0
+
+---
+
+# 1. Sobre a versão
+
+O RydenScript Studio v18.0.0 é uma atualização focada no aprimoramento do ambiente de desenvolvimento, na correção de problemas do interpretador e na implementação de ferramentas para identificação de erros no código.
+
+O objetivo é tornar o desenvolvimento com RydenScript mais organizado, confiável e acessível.
+
+# 2. Error Checker
+
+Uma das principais novidades da versão 18.0.0 é o **RydenScript Error Checker**, sistema responsável por analisar o código-fonte e identificar possíveis erros antes da compilação.
+
+O verificador realiza uma análise independente do processo de execução do programa.
+
+## 2.1. Verificação de sintaxe
+
+Identifica problemas na estrutura das tags e possíveis erros de sintaxe.
+
+Exemplo de código inválido:
+
+```html
+<>
+```
+
+Mensagem apresentada:
+
+```text
+Erro RydenScript — Sintaxe
+Tag incompleta ou sintaxe de tag inválida.
+Linha 1
+```
+
+## 2.2. Verificação de IDs
+
+Identifica declarações duplicadas de IDs no código.
+
+Exemplo:
+
+```html
+<conjunto> Id: painel
+<conjunto> Id: painel
+```
+
+Mensagem apresentada:
+
+```text
+Erro RydenScript — ID
+ID "painel" declarado mais de uma vez.
+Linha 2
+```
+
+## 2.3. Exibição de erros
+
+Os erros encontrados são apresentados diretamente no Preview do Studio.
+
+Cada mensagem informa:
+- Categoria do erro.
+- Descrição do problema.
+- Número da linha correspondente.
+
+Quando são encontrados erros, a compilação é interrompida para evitar a execução de um código com problemas identificados pelo verificador.
+
+# 3. Melhorias planejadas para o Error Checker
+
+O sistema possui uma estrutura preparada para receber novas verificações independentes:
+
+1. Verificação de tags desconhecidas.
+2. Verificação de fechamento de tags.
+3. Verificação de IDs.
+4. Verificação de componentes.
+5. Verificação de funções.
+6. Verificação de sintaxe.
+7. Verificação de comandos.
+8. Verificação de estruturas.
+
+As verificações adicionais serão implementadas progressivamente.
+
+# 4. Objetivos da versão 18.0.0
+
+- Aprimorar o editor de código.
+- Melhorar a experiência de desenvolvimento.
+- Corrigir problemas do interpretador RydenScript.
+- Implementar um sistema de identificação de erros.
+- Aprimorar o funcionamento do Preview.
+- Tornar o Studio mais organizado e confiável.
+
+# 5. Importância da atualização
+
+A versão 18.0.0 representa uma evolução do RydenScript Studio: além de permitir escrever e executar programas, o ambiente começa a oferecer ferramentas próprias para ajudar o desenvolvedor a encontrar e corrigir problemas no código.
+
+---
+
+**RydenScript — MaiomCorp**
+
+*Uma linguagem criada para desenvolver outras possibilidades.*
+
 
 ---
 ## 📈 Histórico de Versões
@@ -3331,6 +3434,8 @@ Agora você pode utilizar o `Id` `iframe` para manipular o conjunto, permitindo 
 | **v17.1.0** | Aprimoramento da interpretação e análise de textos com os operadores :tiver, :for e :prioridade, permitindo reconhecimento de palavras-chave, classificação de informações e criação de sistemas de inteligência artificial baseados em regras. |
 | **v17.2.0** | Introdução do reconhecimento e captura de padrões de código com :code, combinação de termos com pergunta:ligar e melhorias no <textbox>, incluindo edição multilinha, largura e altura personalizadas. |
 | **v17.3.0** | Introdução do storagecomponente, sistema de armazenamento persistente para elementos <conjunto>, com validação de IDs e proteção contra a restauração de componentes inexistentes. |
+| **v18.0.0** | Implementação do Verificador de Erros, com análise de sintaxe, identificação de IDs duplicados e exibição de erros no Preview durante o processo de compilação. |
+
 
 
 
